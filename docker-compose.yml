@@ -1,0 +1,18 @@
+﻿services:
+  ollama:
+    image: ollama/ollama
+    volumes:
+      - ollama-data:/root/.ollama
+
+  web:
+    build: ./web
+    ports:
+      - "8501:8501"
+    environment:
+      - OLLAMA_URL=http://ollama:11434
+      - MODEL=llama3.2:1b
+    depends_on:
+      - ollama
+
+volumes:
+  ollama-data:
